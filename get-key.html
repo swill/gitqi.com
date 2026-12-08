@@ -474,6 +474,61 @@
         margin-top: var(--space-sm);
       }
     </style>
+    <style id="__gitqi-section-setup-gemini-styles">
+      /* Collapsible troubleshooting panel: hidden by default so first-time setup stays uncluttered */
+      .troubleshoot {
+        margin-top: var(--space-sm);
+        border: 1px dashed rgba(26, 27, 58, 0.22);
+        border-radius: 12px;
+        background: var(--color-bg-alt);
+      }
+      .troubleshoot > summary {
+        list-style: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        padding: 0.85rem 1.1rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--color-primary);
+      }
+      .troubleshoot > summary::-webkit-details-marker { display: none; }
+      .troubleshoot > summary::after {
+        content: "+";
+        margin-left: auto;
+        font-size: 1.35rem;
+        line-height: 1;
+        color: var(--color-text-muted);
+        transition: transform 0.2s ease;
+      }
+      .troubleshoot[open] > summary::after { transform: rotate(45deg); }
+      .troubleshoot > summary:focus-visible {
+        outline: 2px solid var(--color-accent-2);
+        outline-offset: 2px;
+        border-radius: 12px;
+      }
+      .troubleshoot-tag {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.3em 0.65em;
+        border-radius: 999px;
+        background: var(--color-primary);
+        color: var(--color-accent-3);
+      }
+      .troubleshoot-body {
+        padding: 0 1.1rem 1rem;
+        font-size: 0.95rem;
+        color: var(--color-text-muted);
+      }
+      .troubleshoot-body p { margin: 0 0 var(--space-xs); }
+      .troubleshoot-body p strong { color: var(--color-primary); }
+      .troubleshoot-body h4 { margin-top: var(--space-sm); }
+      .troubleshoot-body .troubleshoot-aside { font-size: 0.88rem; font-style: italic; }
+    </style>
     <style id="__gitqi-section-build-publish-2-styles">
       /* No additional CSS needed for this section as existing classes and variables are used. */
     </style>
@@ -490,11 +545,11 @@
         </button>
         <ul class="nav-menu">
           <li style="position: relative;"><a href="./index.html">Home</a></li>
-          <li style="position: relative;"><a href="javascript:void(0)" data-gqe="Om90bGlhbQ==">About</a></li>
-          <li style="position: relative;"><a href="./get-key.html" class="active">Get Key</a></li>
+          <li style="position: relative;"><a href="javascript:void(0)" data-gqe="Om90bGlhbQ==">About</a></li><li style="position: relative;"><a href="./get-key.html" class="active">Get Key</a></li>
+          
           <li style="position: relative;"><a href="./git-qi.html">Git Qi</a></li>
-          <li style="position: relative;"><a href="./features.html">Features</a></li>
-          <li style="position: relative;"><a href="./donate.html">Donate</a></li>
+          
+          <li style="position: relative;"><a href="./features.html">Features</a></li><li style="position: relative;"><a href="./donate.html">Donate</a></li>
         </ul>
       </div>
       <script>
@@ -919,6 +974,58 @@
               you're in the wrong place — step back to AI Studio (not Google
               Cloud Console) and try again.</span>
           </div>
+          <details class="troubleshoot" id="gemini-free-tier">
+            <summary>
+              <span class="troubleshoot-tag">Troubleshooting</span>
+              <span class="troubleshoot-title">Gemini says "prepayment credits are depleted"?</span>
+            </summary>
+            <div class="troubleshoot-body">
+              <p data-editable="">
+                <strong>Not part of setup.</strong> If you're creating your key
+                for the first time, skip this. It's only for when GitQi's AI
+                features stop working with an error like
+                <em>"Your prepayment credits are depleted"</em>, or AI Studio
+                shows your key's project on a <strong>Paid</strong> tier with a
+                <em>"Prepay required"</em> warning.
+              </p>
+              <h4 class="why" data-editable="">What happened</h4>
+              <p data-editable="">
+                The Google Cloud project behind your key got linked to a billing
+                account. Paid projects only work while they have prepaid credit,
+                and Google won't move them back to the free tier for you. You
+                don't need to add a card or buy credits. Turn billing off for
+                that project and it goes back to the free tier.
+              </p>
+              <h4 class="how" data-editable="">How to fix it</h4>
+              <ol>
+                <li data-editable="">
+                  Go to
+                  <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener noreferrer">console.cloud.google.com/billing</a>,
+                  signed in with the Google account you use for AI Studio. It
+                  opens on your billing accounts.
+                </li>
+                <li data-editable="">Click the <strong>Your projects</strong> tab at the top.</li>
+                <li data-editable="">
+                  Find the project your Gemini key belongs to. AI Studio's
+                  <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer">API keys</a>
+                  page shows the project for each key.
+                </li>
+                <li data-editable="">
+                  Click the three dots (<strong>⋮</strong>) at the end of that
+                  project's row and choose <strong>Disable billing</strong>.
+                </li>
+              </ol>
+              <p class="troubleshoot-aside" data-editable="">
+                If you also use that project for other paid Google Cloud
+                services, turning billing off stops those too.
+              </p>
+              <h4 class="done" data-editable="">Done when</h4>
+              <p data-editable="">
+                GitQi's AI features work again. Your key stays the same, so
+                there's nothing to change in <code>secrets.js</code>.
+              </p>
+            </div>
+          </details>
         </div>
 
         <div class="guide-step" data-zone="setup-claude" data-zone-label="Setup · Claude.ai" id="setup-claude" style="position: relative">
@@ -1633,8 +1740,8 @@
       <div class="container">
         <div class="footer-top">
           <div>
-            <a href="./index.html" class="footer-brand">
-              <span class="nav-logo" aria-hidden="true" style="position: relative"><img src="assets/qi-icon.svg" alt="" style="cursor: pointer"></span>
+            <a href="./index.html" class="footer-brand" data-editable="">
+              <span class="nav-logo" aria-hidden="true" style="position: relative"><img src="assets/qi-icon.svg" alt="" style="cursor: pointer" data-editable-image=""></span>
               <span>GitQi</span>
             </a>
             <p class="footer-tagline" data-editable="">
@@ -1658,19 +1765,19 @@
           <div>
             <p class="footer-heading" data-editable="">Explore</p>
             <ul class="footer-links">
-              <li>
+              <li data-editable="">
                 <a href="./about.html" data-editable="">About the project</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="./get-key.html" data-editable="">Get Key guide</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="./git-qi.html" data-editable="">Git Qi (advanced)</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="./features.html" data-editable="">Features &amp; editing</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="./donate.html" data-editable="">Donate</a>
               </li>
             </ul>
@@ -1678,16 +1785,16 @@
           <div>
             <p class="footer-heading" data-editable="">Resources</p>
             <ul class="footer-links">
-              <li>
+              <li data-editable="">
                 <a href="https://github.com/swill/gitqi/" data-editable="" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="https://github.com/swill/gitqi/blob/main/README.md" data-editable="" target="_blank" rel="noopener noreferrer">Documentation (README)</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="https://aistudio.google.com" data-editable="" target="_blank" rel="noopener noreferrer">Free Gemini API key</a>
               </li>
-              <li>
+              <li data-editable="">
                 <a href="https://pages.github.com/" data-editable="" target="_blank" rel="noopener noreferrer">GitHub Pages</a>
               </li>
             </ul>
